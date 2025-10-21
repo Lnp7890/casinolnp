@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gra losowa 🎰</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2d3436, #000);
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+    h1 {
+      color: #00cec9;
+    }
+    .sloty {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 80px;
+      margin: 40px 0;
+      transition: 0.2s;
+    }
+    button {
+      background: #00cec9;
+      color: black;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #55efc4;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎰 Gra losowa 🎰</h1>
+  <div class="sloty" id="sloty">❌ ❗ 🍒</div>
+  <button onclick="losuj()">Losuj</button>
+
+  <script>
+    // tabela szans
+    const symbole = {
+      "0": 30,
+      "❌": 20,
+      "❗": 18,
+      "🍒": 12,
+      "🍇": 10,
+      "🛎️": 7,
+      "💰": 2,
+      "7": 1
+    };
+
+    // zamiana tabeli szans w listę symboli do losowania
+    const listaSymbole = [];
+    for (const [symbol, szansa] of Object.entries(symbole)) {
+      for (let i = 0; i < szansa; i++) {
+        listaSymbole.push(symbol);
+      }
+    }
+
+    function losujJeden() {
+      const index = Math.floor(Math.random() * listaSymbole.length);
+      return listaSymbole[index];
+    }
+
+    function losuj() {
+      let wylosowane = [];
+      while (wylosowane.length < 3) {
+        let symbol = losujJeden();
+        if (!wylosowane.includes(symbol)) {
+          wylosowane.push(symbol);
+        }
+      }
+      document.getElementById("sloty").textContent = wylosowane.join(" ");
+    }
+  </script>
+</body>
+</html>
